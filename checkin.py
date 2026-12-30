@@ -17,7 +17,7 @@ from telethon.tl.types import PeerChannel
 # ================== 环境变量 ==================
 API_ID_RAW = os.environ.get("TG_API_ID", "").strip()
 API_HASH = os.environ.get("TG_API_HASH", "").strip()
-SESSION_STRING = os.environ.get("TG_SESSION_STRING", "").strip()
+SESSION_STRING_1 = os.environ.get("TG_SESSION_STRING_1", "").strip()
 PROXY_SERVER = os.environ.get("PROXY_SERVER", "").strip()
 
 GROUP_ID_RAW = os.environ.get("DNSHE_GROUP_ID", "").strip()
@@ -29,8 +29,8 @@ TG_CHAT_ID = os.environ.get("TG_CHAT_ID", "").strip()
 CHECKIN_COMMAND = "/checkin@DNSHEbot"
 
 # ================== 参数校验 ==================
-if not API_ID_RAW or not API_HASH or not SESSION_STRING:
-    print("❌ 缺少必要的环境变量：请设置 TG_API_ID, TG_API_HASH, TG_SESSION_STRING")
+if not API_ID_RAW or not API_HASH or not SESSION_STRING_1:
+    print("❌ 缺少必要的环境变量：请设置 TG_API_ID, TG_API_HASH, TG_SESSION_STRING_1")
     sys.exit(1)
 
 try:
@@ -50,13 +50,13 @@ except ValueError:
     sys.exit(1)
 
 print(f"API_ID 长度: {len(str(API_ID))}, API_HASH 长度: {len(API_HASH)}")
-print(f"SESSION_STRING 长度: {len(SESSION_STRING)} 字符")
+print(f"SESSION_STRING_1 长度: {len(SESSION_STRING_1)} 字符")
 print(f"🎯 目标私有群 ID: {DNSHE_GROUP_ID}")
 print(f"📝 签到命令: {CHECKIN_COMMAND}")
 print(f"📣 Bot 推送: {'已启用' if TG_BOT_TOKEN and TG_CHAT_ID else '未启用'}")
 
-if len(SESSION_STRING) < 50:
-    print("⚠️ SESSION_STRING 过短，可能无效")
+if len(SESSION_STRING_1) < 50:
+    print("⚠️ SESSION_STRING_1 过短，可能无效")
     sys.exit(1)
 
 # ================== 代理解析 ==================
@@ -73,7 +73,7 @@ if PROXY_SERVER:
         print(f"🔌 使用代理: {PROXY_SERVER}")
 
 client = TelegramClient(
-    StringSession(SESSION_STRING),
+    StringSession(SESSION_STRING_1),
     API_ID,
     API_HASH,
     proxy=proxy,
@@ -122,7 +122,7 @@ async def resolve_group(client, group_id):
         f"无法定位群组 {group_id}。请确认：\n"
         f"  1. 账号已加入该私有群\n"
         f"  2. DNSHE_GROUP_ID 是否正确（-100 开头）\n"
-        f"  3. SESSION_STRING 是否来自同一个账号"
+        f"  3. SESSION_STRING_1 是否来自同一个账号"
     )
 
 
@@ -131,7 +131,7 @@ async def main():
     try:
         await client.connect()
         if not await client.is_user_authorized():
-            msg = "❌ DNSHE 签到失败：会话未授权（SESSION_STRING 可能已失效）"
+            msg = "❌ DNSHE 签到失败：会话未授权（SESSION_STRING_1 可能已失效）"
             print(msg)
             push_via_bot(msg)
             sys.exit(1)
