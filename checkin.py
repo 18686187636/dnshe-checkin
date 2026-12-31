@@ -17,7 +17,7 @@ from telethon.tl.types import PeerChannel
 # ================== 环境变量 ==================
 API_ID_RAW = os.environ.get("TG_API_ID", "").strip()
 API_HASH = os.environ.get("TG_API_HASH", "").strip()
-SESSION_STRING_1 = os.environ.get("TG_SESSION_STRING_1", "").strip()
+SESSION_STRING_1 = os.environ.get("SESSION_STRING_1", "").strip()
 PROXY_SERVER = os.environ.get("PROXY_SERVER", "").strip()
 
 GROUP_ID_RAW = os.environ.get("DNSHE_GROUP_ID", "").strip()
@@ -30,7 +30,7 @@ CHECKIN_COMMAND = "/checkin@DNSHEbot"
 
 # ================== 参数校验 ==================
 if not API_ID_RAW or not API_HASH or not SESSION_STRING_1:
-    print("❌ 缺少必要的环境变量：请设置 TG_API_ID, TG_API_HASH, TG_SESSION_STRING_1")
+    print("❌ 缺少必要的环境变量：请设置 TG_API_ID, TG_API_HASH, SESSION_STRING_1")
     sys.exit(1)
 
 try:
